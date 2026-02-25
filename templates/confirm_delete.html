@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="fw-bold mb-4">Dashboard</h2>
+
+<!-- STATS -->
+<div class="row g-4 mb-5">
+
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm p-4 text-center">
+            <h6 class="text-muted">Total Certificates</h6>
+            <h2 class="fw-bold">{{ total }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm p-4 text-center">
+            <h6 class="text-success">Verified</h6>
+            <h2 class="fw-bold text-success">{{ verified }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm p-4 text-center">
+            <h6 class="text-warning">Pending</h6>
+            <h2 class="fw-bold text-warning">{{ pending }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card stat-card shadow-sm p-4 text-center">
+            <h6 class="text-danger">Expiring Soon</h6>
+            <h2 class="fw-bold text-danger">{{ expiring_soon }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- CERTIFICATE TABLE -->
+<div class="card shadow-sm p-4">
+    <h5 class="fw-bold mb-3">Your Certificates</h5>
+
+    {% if certificates %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Title</th>
+                    <th>Organization</th>
+                    <th>Issue Date</th>
+                    <th>Expiry Date</th>
+                    <th>Status</th>
+                    <th>File</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for cert in certificates %}
+                <tr class="
+                    {% if cert.is_expired %}
+                        table-danger
+                    {% elif cert.is_expiring_soon %}
+                        table-warning
+                    {% endif %}
+                ">
+
+                    <td class="fw-semibold">{{ cert.title }}</td>
+                    <td>{{ cert.organization }}</td>
+                    <td>{{ cert.issue_date }}</td>
+                    <td>{{ cert.expiry_date }}</td>
+
+                    <td>
+                        {% if cert.is_verified %}
+                            <span class="badge bg-success">Verified</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{{ cert.certificate_file.url }}"
+                           target="_blank"
+                           class="btn btn-sm btn-outline-primary">
+                            View
+                        </a>
+                    </td>
+
+                    <td>
+                        <a href="{% url 'edit_certificate' cert.pk %}"
+                           class="btn btn-sm btn-outline-secondary">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_certificate' cert.pk %}"
+                           class="btn btn-sm btn-outline-danger">
+                            Delete
+                        </a>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+        <div class="text-center p-5">
+            <h6 class="text-muted">No certificates uploaded yet.</h6>
+            <a href="{% url 'upload' %}" class="btn btn-primary mt-3">
+                Upload Your First Certificate
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

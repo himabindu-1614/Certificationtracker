@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center align-items-center" style="min-height:80vh;">
+    <div class="col-md-5">
+
+        <div class="card shadow-lg p-4">
+
+            <h3 class="fw-bold text-center mb-4">User Login</h3>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        Invalid username or password.
+                    </div>
+                {% endif %}
+
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    {{ form.username }}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    {{ form.password }}
+                </div>
+
+                <div class="d-grid mt-3">
+                    <button type="submit" class="btn btn-primary">
+                        Login
+                    </button>
+                </div>
+
+            </form>
+
+            <div class="text-center mt-4">
+                <small>
+                    Don't have an account?
+                    <a href="{% url 'register' %}">Register here</a>
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

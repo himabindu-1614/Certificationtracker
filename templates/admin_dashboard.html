@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 class="fw-bold mb-4 text-danger">Admin Dashboard</h2>
+
+<div class="card shadow-sm p-4 bg-white">
+
+    <div class="mb-3">
+        <strong>Total Certificates:</strong> {{ total }} |
+        <strong>Verified:</strong> {{ verified }} |
+        <strong>Pending:</strong> {{ pending }}
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle">
+
+            <thead class="table-light">
+                <tr>
+                    <th>User</th>
+                    <th>Title</th>
+                    <th>Organization</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for cert in certificates %}
+                <tr>
+                    <td>{{ cert.user.username }}</td>
+                    <td>{{ cert.title }}</td>
+                    <td>{{ cert.organization }}</td>
+
+                    <td>
+                        {% if cert.is_verified %}
+                            <span class="badge bg-success">Verified</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if not cert.is_verified %}
+                            <a href="{% url 'verify_certificate' cert.pk %}"
+                               class="btn btn-sm btn-success">
+                                Verify
+                            </a>
+                        {% endif %}
+
+                        <a href="{% url 'delete_certificate' cert.pk %}"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Delete this certificate?');">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
